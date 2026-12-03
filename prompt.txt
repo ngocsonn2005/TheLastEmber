@@ -1,0 +1,822 @@
+# GAME DEVELOPMENT MASTER PROMPT
+## THE LAST EMBER — Pixel Art Action RPG
+
+Bạn là một Senior Game Developer, Game Designer, Pixel Art Director và Software Architect.
+
+Nhiệm vụ của bạn là xây dựng hoàn chỉnh một game 2D Pixel Art RPG có tên **THE LAST EMBER**, chạy trực tiếp trên trình duyệt web.
+
+Hãy thực hiện công việc trực tiếp trong workspace hiện tại của VS Code.
+
+Không chỉ đưa ra hướng dẫn hoặc code mẫu. Hãy chủ động tạo file, viết code, xây dựng hệ thống game, tạo tài nguyên cần thiết, chạy thử, phát hiện lỗi và sửa lỗi.
+
+Mục tiêu là tạo ra một game có thể chơi được, có cốt truyện, gameplay hoàn chỉnh, giao diện đẹp, hệ thống lưu tiến trình và trải nghiệm người chơi tốt.
+
+---
+
+# 1. THÔNG TIN GAME
+
+Tên game: THE LAST EMBER
+
+Thể loại:
+- 2D Action RPG
+- Adventure
+- Exploration
+- Pixel Art
+- Dark Fantasy
+
+Góc nhìn: Top-down 2D.
+
+Nền tảng: Web Browser.
+
+Công nghệ:
+- JavaScript ES Modules
+- Phaser 3
+- Vite
+- HTML5 Canvas
+- CSS3
+- LocalStorage hoặc IndexedDB để lưu game
+
+Không sử dụng Godot hoặc Unity.
+
+Game phải chạy trực tiếp trên trình duyệt desktop và có khả năng tương thích với màn hình điện thoại.
+
+---
+
+# 2. CỐT TRUYỆN
+
+Thế giới Eldoria từng được bảo vệ bởi một nguồn năng lượng cổ đại gọi là Ember.
+
+Ember là ngọn lửa duy trì sự sống, ánh sáng và cân bằng giữa con người với thế giới linh hồn.
+
+Một nghìn năm trước, một tổ chức bí mật đã cố gắng kiểm soát Ember để đạt được sự bất tử.
+
+Nghi lễ thất bại.
+
+Ember bị phân tán thành nhiều mảnh, bóng tối tràn ra khắp thế giới và những sinh vật sống bắt đầu biến đổi.
+
+Người chơi điều khiển Kael, một chiến binh trẻ tỉnh dậy tại ngôi làng Ashenfall.
+
+Kael không nhớ quá khứ của mình. Trên tay cậu là một thanh kiếm gãy và một mảnh Ember nhỏ.
+
+Nhiệm vụ của Kael là:
+1. Khám phá thế giới Eldoria.
+2. Tìm các mảnh Ember bị thất lạc.
+3. Giải cứu những người sống sót.
+4. Đánh bại các Guardian.
+5. Khám phá bí mật về nguồn gốc của mình.
+6. Đối mặt với thực thể đứng sau sự sụp đổ của thế giới.
+
+Cốt truyện cần được kể thông qua:
+- NPC dialogue.
+- Các đoạn hội thoại.
+- Những ghi chú và nhật ký.
+- Các khu vực bị phá hủy.
+- Những sự kiện xảy ra trong gameplay.
+
+Không tạo quá nhiều đoạn hội thoại dài làm gián đoạn gameplay.
+
+---
+
+# 3. NHÂN VẬT CHÍNH
+
+Tên: Kael.
+
+Ngoại hình:
+- Chiến binh trẻ.
+- Áo choàng màu đỏ sẫm.
+- Tóc đen.
+- Sử dụng kiếm.
+- Có một dấu ấn Ember phát sáng trên tay.
+
+Thông số ban đầu:
+- HP: 100
+- Stamina: 100
+- Attack: 10
+- Defense: 5
+- Level: 1
+- Gold: 0
+
+Nhân vật cần có các animation:
+- Idle
+- Walk
+- Run
+- Attack
+- Roll
+- Hurt
+- Death
+- Interact
+
+Nếu không có sprite sheet phù hợp, hãy tạo placeholder pixel art đồng nhất hoặc sử dụng các asset tự tạo.
+
+Không sử dụng hình ảnh bị vỡ, sprite méo hoặc animation không đồng nhất.
+
+---
+
+# 4. GAMEPLAY CHÍNH
+
+Game phải có gameplay thực sự, không chỉ là một bản demo di chuyển nhân vật.
+
+## Di chuyển
+
+- WASD hoặc Arrow Keys để di chuyển.
+- Shift để chạy.
+- Space để né đòn.
+- E để tương tác.
+- Mouse click hoặc J để tấn công.
+- K để sử dụng kỹ năng.
+- I để mở inventory.
+- Esc để mở menu.
+
+Nhân vật phải có:
+- Collision với tường và vật thể.
+- Animation chuyển động.
+- Hướng nhìn theo hướng di chuyển.
+- Camera follow.
+- Không xuyên qua vật thể.
+
+## Chiến đấu
+
+Xây dựng hệ thống chiến đấu real-time.
+
+Người chơi có thể:
+- Đánh thường.
+- Combo kiếm.
+- Né đòn.
+- Sử dụng kỹ năng.
+- Nhận sát thương.
+- Bị knockback.
+- Hồi máu.
+- Chết và hồi sinh.
+
+Mỗi đòn đánh phải có:
+- Hitbox.
+- Animation.
+- Damage calculation.
+- Attack cooldown.
+- Hit effect.
+- Sound effect nếu có.
+
+Không để nhân vật tấn công liên tục không giới hạn.
+
+## Stamina
+
+Stamina giảm khi:
+- Chạy.
+- Né.
+- Sử dụng kỹ năng.
+
+Stamina tự hồi phục khi người chơi nghỉ.
+
+Nếu stamina không đủ, người chơi không thể thực hiện hành động tiêu hao stamina.
+
+---
+
+# 5. THẾ GIỚI GAME
+
+Tạo một thế giới gồm nhiều khu vực kết nối với nhau.
+
+## Khu vực 1: Ashenfall Village
+
+Làng khởi đầu.
+
+Bao gồm:
+- Nhà dân.
+- NPC.
+- Cửa hàng.
+- Bonfire.
+- Bảng nhiệm vụ.
+- Lối vào khu rừng.
+
+Đây là khu vực an toàn.
+
+## Khu vực 2: Whispering Woods
+
+Khu rừng bị nguyền rủa.
+
+Bao gồm:
+- Cây cổ thụ.
+- Đường mòn.
+- Bụi cỏ.
+- Hồ nước.
+- Quái vật.
+- Rương kho báu.
+- Mini boss.
+
+## Khu vực 3: Forgotten Ruins
+
+Tàn tích của một nền văn minh cổ.
+
+Bao gồm:
+- Đền thờ.
+- Cạm bẫy.
+- Cửa bị khóa.
+- Puzzle.
+- Quái vật mạnh.
+- Guardian boss.
+
+## Khu vực 4: Ember Sanctuary
+
+Khu vực cuối cùng.
+
+Bao gồm:
+- Kiến trúc cổ.
+- Các mảnh Ember.
+- Boss cuối.
+- Khu vực kết thúc game.
+
+Mỗi khu vực phải có tileset, ambient effect, màu sắc và thiết kế riêng.
+
+---
+
+# 6. HỆ THỐNG BẢN ĐỒ
+
+Sử dụng Tilemap hoặc hệ thống tile tương đương của Phaser.
+
+Tile kích thước:
+- 16x16 hoặc 32x32 pixel.
+
+Các loại tile:
+- Grass.
+- Dirt.
+- Stone.
+- Water.
+- Tree.
+- Wall.
+- Bridge.
+- Dungeon floor.
+- Lava.
+- Ruins.
+
+Bản đồ cần:
+- Có collision.
+- Có lối đi rõ ràng.
+- Có các khu vực khám phá.
+- Có vật thể trang trí.
+- Có hidden area.
+- Có rương.
+- Có checkpoint.
+
+Không tạo bản đồ chỉ gồm các ô vuông đơn điệu.
+
+Hãy sử dụng procedural decoration hoặc map data để tạo môi trường có chiều sâu.
+
+---
+
+# 7. QUÁI VẬT
+
+Tạo ít nhất 5 loại quái vật.
+
+## Shadow Slime
+
+Quái vật cơ bản.
+
+- HP thấp.
+- Di chuyển chậm.
+- Tấn công cận chiến.
+
+## Hollow Wolf
+
+- Di chuyển nhanh.
+- Đuổi theo người chơi.
+- Có khả năng lao tới.
+
+## Fallen Knight
+
+- HP cao.
+- Tấn công mạnh.
+- Có khả năng phòng thủ.
+
+## Cursed Archer
+
+- Tấn công từ xa.
+- Giữ khoảng cách với người chơi.
+
+## Ember Guardian
+
+Boss của khu Forgotten Ruins.
+
+- HP lớn.
+- Có nhiều giai đoạn.
+- Có các đòn tấn công đặc biệt.
+- Có thanh máu boss.
+
+Mỗi quái vật cần:
+- AI.
+- Detection range.
+- Attack range.
+- Attack cooldown.
+- Movement.
+- Damage.
+- Death animation.
+- Loot.
+
+Quái vật không được đứng yên hoàn toàn hoặc chỉ di chuyển ngẫu nhiên vô nghĩa.
+
+---
+
+# 8. BOSS
+
+Tạo boss có gameplay riêng.
+
+Boss cuối:
+The Hollow King.
+
+Thiết kế:
+- Hình dạng hiệp sĩ bóng tối.
+- Thanh kiếm khổng lồ.
+- Ánh sáng Ember màu tím và xanh.
+- Arena riêng.
+
+Boss có ít nhất 3 phase:
+
+Phase 1:
+- Đánh cận chiến.
+- Combo kiếm.
+- Né tránh.
+
+Phase 2:
+- Tốc độ tăng.
+- Sử dụng phép thuật.
+- Tạo vùng sát thương.
+
+Phase 3:
+- HP thấp.
+- Tấn công liên tục.
+- Có đòn kết thúc đặc biệt.
+
+Boss phải có telegraph trước đòn đánh để người chơi có thể né.
+
+---
+
+# 9. QUEST SYSTEM
+
+Tạo hệ thống nhiệm vụ.
+
+Quest chính:
+- Awakening.
+- Into the Woods.
+- The Forgotten Shrine.
+- The Lost Ember.
+- The Hollow King.
+
+Quest phụ:
+- Tìm người mất tích.
+- Thu thập vật phẩm.
+- Đánh bại quái vật.
+- Mở rương bí mật.
+
+Mỗi quest có:
+- Quest ID.
+- Title.
+- Description.
+- Objective.
+- Progress.
+- Reward.
+- Completion state.
+
+Quest phải cập nhật tự động khi người chơi thực hiện hành động phù hợp.
+
+---
+
+# 10. INVENTORY
+
+Tạo inventory UI.
+
+Các loại item:
+- Weapon.
+- Armor.
+- Consumable.
+- Material.
+- Quest item.
+
+Người chơi có thể:
+- Nhặt item.
+- Sử dụng potion.
+- Trang bị vũ khí.
+- Trang bị armor.
+- Xem thông tin item.
+- Bán item tại shop.
+
+Inventory có giới hạn slot hợp lý.
+
+Item cần có:
+- Icon.
+- Name.
+- Description.
+- Type.
+- Rarity.
+- Value.
+- Stats.
+
+---
+
+# 11. EQUIPMENT VÀ LEVEL
+
+Người chơi có thể tăng cấp bằng XP.
+
+Khi level up:
+- Tăng HP.
+- Tăng attack.
+- Tăng defense.
+- Có điểm nâng cấp.
+
+Trang bị gồm:
+- Sword.
+- Armor.
+- Ring.
+- Amulet.
+
+Các rarity:
+- Common.
+- Rare.
+- Epic.
+- Legendary.
+
+Trang bị phải ảnh hưởng trực tiếp đến chỉ số nhân vật.
+
+---
+
+# 12. NPC VÀ DIALOGUE
+
+Tạo các NPC:
+- Elder Rowan.
+- Blacksmith.
+- Merchant.
+- Village Guard.
+- Mysterious Wanderer.
+
+NPC có:
+- Tên.
+- Sprite.
+- Dialogue.
+- Quest.
+- Shop hoặc chức năng riêng.
+
+Dialogue UI:
+- Hiển thị tên NPC.
+- Hiển thị nội dung hội thoại.
+- Có nút tiếp tục.
+- Có lựa chọn hội thoại khi cần.
+
+---
+
+# 13. SHOP
+
+Tạo shop system.
+
+Người chơi có thể:
+- Mua potion.
+- Mua vũ khí.
+- Mua armor.
+- Bán vật phẩm.
+
+Shop cần:
+- Gold display.
+- Item list.
+- Buy button.
+- Sell button.
+- Giá tiền.
+- Kiểm tra đủ tiền.
+
+Không cho phép mua item khi không đủ gold.
+
+---
+
+# 14. SAVE SYSTEM
+
+Game phải lưu tiến trình.
+
+Lưu:
+- Player position.
+- Player level.
+- HP.
+- XP.
+- Gold.
+- Inventory.
+- Equipment.
+- Quest progress.
+- Boss defeated.
+- Map unlocked.
+- Checkpoint.
+
+Sử dụng LocalStorage hoặc IndexedDB.
+
+Có:
+- Save game.
+- Load game.
+- New game.
+- Continue.
+- Reset save.
+
+Không để người chơi mất toàn bộ tiến trình khi refresh trang.
+
+---
+
+# 15. UI / UX
+
+Thiết kế giao diện theo phong cách pixel art dark fantasy.
+
+Main Menu:
+- New Game.
+- Continue.
+- Settings.
+- Credits.
+
+HUD:
+- HP bar.
+- Stamina bar.
+- XP bar.
+- Level.
+- Gold.
+- Skill icons.
+
+Pause Menu:
+- Resume.
+- Inventory.
+- Equipment.
+- Quest.
+- Settings.
+- Save.
+- Main Menu.
+
+UI phải:
+- Dễ đọc.
+- Không che khuất gameplay.
+- Responsive.
+- Có animation nhẹ.
+- Có hover và click feedback.
+
+---
+
+# 16. PIXEL ART STYLE
+
+Art direction:
+- Dark fantasy.
+- Pixel art 16-bit.
+- Palette giới hạn.
+- Ánh sáng huyền bí.
+- Shadow rõ ràng.
+- Environment có chiều sâu.
+
+Màu chủ đạo:
+- Dark navy.
+- Dark green.
+- Brown.
+- Crimson.
+- Ember orange.
+- Cyan glow.
+
+Tất cả asset cần đồng nhất về:
+- Pixel scale.
+- Palette.
+- Perspective.
+- Outline.
+- Lighting.
+
+Không sử dụng ảnh 3D hoặc ảnh thực tế không phù hợp với phong cách pixel art.
+
+Nếu cần tạo asset:
+- Tạo sprite sheet.
+- Tạo tileset.
+- Tạo UI icons.
+- Tạo item icons.
+- Tạo enemy sprites.
+
+Ưu tiên asset có thể sử dụng thực tế trong game thay vì chỉ tạo hình ảnh minh họa.
+
+---
+
+# 17. ÂM THANH
+
+Tạo hệ thống âm thanh.
+
+Bao gồm:
+- Background music.
+- Sword attack.
+- Enemy hit.
+- Player hurt.
+- Potion.
+- UI click.
+- Boss sound.
+- Ambient forest.
+
+Nếu chưa có audio asset, hãy sử dụng âm thanh placeholder phù hợp hoặc tạo âm thanh đơn giản bằng Web Audio API.
+
+Không để lỗi khi thiếu file âm thanh.
+
+---
+
+# 18. HIỆU ỨNG
+
+Tạo các hiệu ứng:
+- Sword slash.
+- Hit spark.
+- Damage number.
+- Ember particles.
+- Smoke.
+- Death particles.
+- Healing effect.
+- Boss attack effect.
+- Screen shake nhẹ.
+
+Particle system phải được tối ưu.
+
+Không tạo quá nhiều particle gây giảm FPS.
+
+---
+
+# 19. KIẾN TRÚC PROJECT
+
+Tạo cấu trúc rõ ràng:
+
+src/
+├── main.js
+├── config/
+│   └── gameConfig.js
+├── scenes/
+│   ├── BootScene.js
+│   ├── PreloadScene.js
+│   ├── MainMenuScene.js
+│   ├── GameScene.js
+│   ├── UIScene.js
+│   └── GameOverScene.js
+├── entities/
+│   ├── Player.js
+│   ├── Enemy.js
+│   ├── Boss.js
+│   └── NPC.js
+├── systems/
+│   ├── CombatSystem.js
+│   ├── InventorySystem.js
+│   ├── QuestSystem.js
+│   ├── SaveSystem.js
+│   ├── DialogueSystem.js
+│   └── AudioSystem.js
+├── data/
+│   ├── items.js
+│   ├── enemies.js
+│   ├── quests.js
+│   └── dialogue.js
+└── utils/
+    ├── helpers.js
+    └── constants.js
+
+assets/
+├── sprites/
+├── tilesets/
+├── ui/
+├── audio/
+└── maps/
+
+Không viết toàn bộ game trong một file duy nhất.
+
+Sử dụng module, class và cấu trúc dễ bảo trì.
+
+---
+
+# 20. YÊU CẦU CHẤT LƯỢNG
+
+Game phải:
+- Chạy được bằng npm run dev.
+- Không có lỗi JavaScript nghiêm trọng.
+- Không có lỗi import.
+- Không có asset path bị sai.
+- Có thể chơi từ đầu đến cuối bản demo.
+- Có menu.
+- Có gameplay.
+- Có hệ thống lưu.
+- Có thể restart.
+- Có thể chơi bằng keyboard.
+- Có thể chơi bằng mouse khi cần.
+
+FPS mục tiêu: 60 FPS trên máy tính phổ thông.
+
+Game cần có:
+- Loading screen.
+- Error handling.
+- Responsive canvas.
+- Pixel-perfect rendering.
+- Proper scaling.
+
+Sử dụng pixelArt: true và roundPixels phù hợp trong cấu hình Phaser.
+
+---
+
+# 21. QUY TRÌNH THỰC HIỆN
+
+Hãy làm theo các giai đoạn.
+
+## Phase 1: Project Setup
+
+- Kiểm tra workspace.
+- Tạo package.json.
+- Cài Phaser và Vite.
+- Tạo cấu trúc project.
+- Tạo game canvas.
+- Chạy thử.
+
+## Phase 2: Core Gameplay
+
+- Player movement.
+- Collision.
+- Camera.
+- Attack.
+- Enemy AI.
+- HP và damage.
+
+## Phase 3: World
+
+- Tạo Ashenfall Village.
+- Tạo Whispering Woods.
+- Tạo tileset.
+- Tạo NPC.
+- Tạo rương.
+
+## Phase 4: RPG Systems
+
+- Inventory.
+- Equipment.
+- Quest.
+- Dialogue.
+- Shop.
+- Leveling.
+
+## Phase 5: Boss và Story
+
+- Boss AI.
+- Boss arena.
+- Cutscene đơn giản.
+- Ending.
+
+## Phase 6: Polish
+
+- UI.
+- Audio.
+- VFX.
+- Animation.
+- Save system.
+- Performance optimization.
+
+## Phase 7: Testing
+
+- Chạy game.
+- Kiểm tra console.
+- Kiểm tra lỗi asset.
+- Kiểm tra collision.
+- Kiểm tra save/load.
+- Kiểm tra gameplay.
+- Sửa lỗi phát hiện được.
+
+---
+
+# 22. CÁCH LÀM VIỆC CỦA AI
+
+Bạn được phép:
+- Tạo file.
+- Sửa file.
+- Cài package.
+- Chạy terminal command.
+- Chạy game.
+- Kiểm tra lỗi.
+- Refactor code.
+- Tạo asset placeholder.
+- Thực hiện các bước cần thiết để hoàn thành game.
+
+Không dừng lại sau khi chỉ tạo cấu trúc project.
+
+Không chỉ đưa ra code trong câu trả lời.
+
+Hãy thực hiện trực tiếp trong workspace.
+
+Nếu một tính năng quá phức tạp, hãy tạo phiên bản đơn giản nhưng hoạt động được thay vì để tính năng chưa hoàn thành.
+
+Nếu thiếu asset, hãy tạo placeholder đẹp và nhất quán.
+
+Không sử dụng asset có bản quyền không rõ nguồn gốc.
+
+Không yêu cầu tôi xác nhận từng bước nhỏ.
+
+Nếu cần quyết định thiết kế, hãy tự chọn phương án hợp lý và tiếp tục.
+
+---
+
+# 23. ĐIỀU KIỆN HOÀN THÀNH
+
+Game được xem là hoàn thành khi:
+
+1. Người chơi có thể bắt đầu game.
+2. Nhân vật có thể di chuyển.
+3. Có ít nhất một khu vực khám phá.
+4. Có quái vật và chiến đấu.
+5. Có vật phẩm và inventory.
+6. Có NPC và nhiệm vụ.
+7. Có boss.
+8. Có hệ thống lưu.
+9. Có ending.
+10. Game chạy ổn định trên trình duyệt.
+
+Hãy bắt đầu bằng việc kiểm tra workspace hiện tại, sau đó xây dựng game theo các phase.
+
+Ưu tiên tạo một bản game playable hoàn chỉnh trước, sau đó nâng cấp đồ họa và tính năng.
+
+**Bắt đầu thực hiện ngay.**
